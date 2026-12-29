@@ -1,0 +1,110 @@
+---
+import LinkButton from '../components/LinkButton.astro'
+import Layout from '../layouts/Layout.astro'
+import { siteConfig } from '../config/site.config'
+import '../styles/legal.css'
+
+const { brand, purchase } = siteConfig
+const { supportEmail } = purchase
+---
+
+{/* Stripe sends buyers here after paying: /download/?session_id={CHECKOUT_SESSION_ID} */}
+<Layout title={`Download | ${brand.name}`} description={`Download ${brand.name}.`} isPrivate>
+  <article class="ac-legal" id="download" aria-live="polite">
+    <div data-state="checking">
+      <h1 class="ac-legal__title">Checking your payment</h1>
+      <p>This takes a few seconds.</p>
+      <noscript><p>Please turn on JavaScript in your browser and reload this page.</p></noscript>
+    </div>
+
+    <div data-state="ready" hidden>
+      <h1 class="ac-legal__title">Thank you! Your app is ready</h1>
+      <LinkButton href="/api/download" label={`Download ${brand.name}`} />
+      <p>It is one file. Open it in your browser to start.</p>
+      <p>
+        Keep the file somewhere safe. You can download it again from this page until
+        <strong data-expires></strong>, so bookmark the page now. We do not email you this link.
+      </p>
+    </div>
+
+    <div data-state="processing" hidden>
+      <h1 class="ac-legal__title">Your payment is still processing</h1>
+      <p>Some payment methods take a few days. Bookmark this page and open it again later. You do not need to pay again.</p>
+    </div>
+
+    <div data-state="expired" hidden>
+      <h1 class="ac-legal__title">This download link has expired</h1>
+      <p>Links work for 30 days after buying. If you still need the file, contact us.</p>
+    </div>
+
+    <div data-state="invalid" hidden>
+      <h1 class="ac-legal__title">We could not find your payment</h1>
+      <p>Open this page with the full link you got after paying. If you have paid and still see this, contact us.</p>
+    </div>
+
+    <div data-state="unavailable" hidden>
+      <h1 class="ac-legal__title">We could not check your payment</h1>
+      <p>Something went wrong on our side. Reload this page in a few minutes. You do not need to pay again.</p>
+    </div>
+
+    {
+      supportEmail && (
+        <p class="ac-download__help">
+          Need help? Email <a href={`mailto:${supportEmail}`}>{supportEmail}</a> from the address you used at checkout.
+        </p>
+      )
+    }
+  </article>
+</Layout>
+
+<style>
+  [data-state]:not([hidden]) {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--ac-spacing-6);
+  }
+
+  .ac-download__help {
+    margin-top: var(--ac-spacing-10);
+    color: var(--ac-text-muted);
+    font-size: var(--ac-text-sm);
+  }
+
+  .ac-download__help a {
+    text-decoration: underline;
+  }
+</style>
+
+<script>
+  const root = document.getElementById('download')!
+
+  function show(state: string) {
+    const known = root.querySelector(`[data-state="${CSS.escape(state)}"]`) ? state : 'unavailable'
+    for (const block of root.querySelectorAll<HTMLElement>('[data-state]')) {
+      block.hidden = block.dataset.state !== known
+    }
+  }
+
+  async function checkPayment() {
+    const sessionId = new URLSearchParams(location.search).get('session_id')
+    if (!sessionId) return show('invalid')
+
+    const fileUrl = `/api/download?${new URLSearchParams({ session_id: sessionId })}`
+    try {
+      const response = await fetch(`${fileUrl}&check=1`)
+      const result: { ok: boolean; reason?: string; expiresAt?: number } = await response.json()
+      if (!result.ok || !result.expiresAt) return show(result.reason ?? 'unavailable')
+
+      root.querySelector<HTMLAnchorElement>('[data-state="ready"] a')!.href = fileUrl
+      root.querySelector('[data-expires]')!.textContent = new Date(result.expiresAt).toLocaleDateString('en', {
+        dateStyle: 'long',
+      })
+      show('ready')
+    } catch {
+      show('unavailable')
+    }
+  }
+
+  checkPayment()
+</script>

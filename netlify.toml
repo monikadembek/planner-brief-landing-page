@@ -1,0 +1,12 @@
+[build]
+  # Stops the deploy if the app file is missing, so buyers never pay for a file that is not there
+  command = '''node -e "require('fs').accessSync('private/index.html')" && npm run build'''
+  publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "24"
+
+[functions]
+  directory = "netlify/functions"
+  # The app that buyers download. Only the function can read it; it has no public address.
+  included_files = ["private/index.html"]

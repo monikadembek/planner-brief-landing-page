@@ -26,7 +26,21 @@ All content lives in `src/config/site.config.ts`. Fill in the three values at th
 - `supportEmail`: until it is set, the page says "contact us" and has no Contact link
 - `siteUrl`: also change the address in `public/robots.txt`
 
-Never put the app file (`docs/index.html`) in `public/`: everything there can be downloaded for free.
+Never put the app file (`private/index.html`) in `public/`: everything there can be downloaded for free.
+
+## Selling and delivering the app
+
+After paying, Stripe sends the buyer to `/download/`. That page asks the Netlify Function in `netlify/functions/download.mts`, which checks the payment with Stripe and then sends `private/index.html`. Links work for 30 days after buying.
+
+1. In Stripe, set the Payment Link to redirect to `https://YOUR-SITE/download/?session_id={CHECKOUT_SESSION_ID}`.
+2. In Netlify, add these environment variables, then deploy again:
+   - `STRIPE_SECRET_KEY`: a restricted key that can only read Checkout Sessions
+   - `STRIPE_PAYMENT_LINK_ID`: the ID of the Payment Link, starting with `plink_`
+3. When you go live, replace both with the live values. With a test key, anyone can get the file using a Stripe test card.
+
+`private/index.html` is not in git, so deploy from this computer with the Netlify CLI (`npx netlify-cli deploy --prod`). To deploy from GitHub instead, the repository must be private and the file must be committed.
+
+`npm run dev` shows the page but does not run the function; `npx netlify-cli dev` runs both.
 
 ## Sections that are not on the page
 
@@ -61,6 +75,7 @@ The site follows the OS color scheme preference by default (`prefers-color-schem
 | `npm run dev` | Start dev server at `localhost:4321` |
 | `npm run build` | Type-check and build to `./dist` |
 | `npm run preview` | Preview the production build locally |
+| `npm test` | Test the download function |
 
 ## License
 

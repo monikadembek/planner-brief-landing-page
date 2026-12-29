@@ -4,5 +4,5 @@ import { siteConfig } from './src/config/site.config'
 
 export default defineConfig({
   site: siteConfig.seo.siteUrl,
-  integrations: [sitemap()],
+  integrations: [sitemap({ filter: (page) => !page.includes('/download') })],
 })

@@ -10,12 +10,15 @@ interface Props {
   description?: string
   /** Absolute or site-relative image for og:image (optional; defaults to seo.defaultOgImage) */
   ogImage?: string
+  /** For pages with a personal link: hidden from search engines and not sent to analytics */
+  isPrivate?: boolean
 }
 
 const {
   title = `${siteConfig.brand.name}: ${siteConfig.brand.tagline}`,
   description = siteConfig.seo.description,
   ogImage: ogImageProp,
+  isPrivate = false,
 } = Astro.props
 
 const { brand, seo } = siteConfig
@@ -46,6 +49,7 @@ const jsonLd = {
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="description" content={description} />
     <title>{title}</title>
+    {isPrivate && <meta name="robots" content="noindex" />}
     <link rel="canonical" href={canonicalUrl} />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="generator" content={Astro.generator} />
@@ -69,7 +73,7 @@ const jsonLd = {
 
     <script is:inline type="application/ld+json" set:html={JSON.stringify(jsonLd)}></script>
 
-    {import.meta.env.PUBLIC_UMAMI_WEBSITE_ID && (
+    {!isPrivate && import.meta.env.PUBLIC_UMAMI_WEBSITE_ID && (
       <script
         is:inline
         defer
