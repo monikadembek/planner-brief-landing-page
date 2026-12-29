@@ -1,6 +1,6 @@
-# Astrolify — Astro SaaS Starter
+# Planner Brief Studio landing page
 
-A premium SaaS landing page template built with [Astro](https://astro.build). Fully configurable from a single file, dark/light mode, CSS scroll-snap slider, and zero JS frameworks.
+The page that presents and sells Planner Brief Studio, built with [Astro](https://astro.build) from the Astrolify starter.
 
 ## Stack
 
@@ -20,13 +20,31 @@ Open [http://localhost:4321](http://localhost:4321).
 
 ## Configuration
 
-All content lives in one file:
+All content lives in `src/config/site.config.ts`. Fill in the three values at the top before publishing:
 
-```
-src/config/site.config.ts
-```
+- `stripePaymentLink`: until it is set, the buy buttons are disabled and say that checkout is not open yet
+- `supportEmail`: until it is set, the page says "contact us" and has no Contact link
+- `siteUrl`: also change the address in `public/robots.txt`
 
-Edit brand, navigation, hero, stats, logo cloud, features, pricing, testimonials, FAQ, and footer sections without touching any component.
+Never put the app file (`private/index.html`) in `public/`: everything there can be downloaded for free.
+
+## Selling and delivering the app
+
+After paying, Stripe sends the buyer to `/download/`. That page asks the Netlify Function in `netlify/functions/download.mts`, which checks the payment with Stripe and then sends `private/index.html`. Links work for 30 days after buying.
+
+1. In Stripe, set the Payment Link to redirect to `https://YOUR-SITE/download/?session_id={CHECKOUT_SESSION_ID}`.
+2. In Netlify, add these environment variables, then deploy again:
+   - `STRIPE_SECRET_KEY`: a restricted key that can only read Checkout Sessions
+   - `STRIPE_PAYMENT_LINK_ID`: the ID of the Payment Link, starting with `plink_`
+3. When you go live, replace both with the live values. With a test key, anyone can get the file using a Stripe test card.
+
+`private/index.html` is not in git, so deploy from this computer with the Netlify CLI (`npx netlify-cli deploy --prod`). To deploy from GitHub instead, the repository must be private and the file must be committed.
+
+`npm run dev` shows the page but does not run the function; `npx netlify-cli dev` runs both.
+
+## Sections that are not on the page
+
+Testimonials, Team, Roadmap and other spare sections are in `src/components/`. Their text is in `src/config/placeholder.config.ts`, marked `[PLACEHOLDER]`. To use one, replace its text and add the component to `src/pages/index.astro`.
 
 ## Project structure
 
@@ -57,6 +75,7 @@ The site follows the OS color scheme preference by default (`prefers-color-schem
 | `npm run dev` | Start dev server at `localhost:4321` |
 | `npm run build` | Type-check and build to `./dist` |
 | `npm run preview` | Preview the production build locally |
+| `npm test` | Test the download function |
 
 ## License
 

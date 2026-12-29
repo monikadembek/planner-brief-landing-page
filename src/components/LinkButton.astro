@@ -1,0 +1,57 @@
+---
+import '../styles/globals.css'
+
+interface Props {
+  /** Without a link the button is shown as not available */
+  href?: string
+  label: string
+  variant?: 'primary' | 'secondary'
+}
+
+const { href, label, variant = 'primary' } = Astro.props
+---
+
+{/* a link without href is not clickable; role and aria-disabled say so to screen readers */}
+<a
+  href={href}
+  role={href ? undefined : 'link'}
+  aria-disabled={href ? undefined : 'true'}
+  class:list={['ac-link-btn', `ac-link-btn--${variant}`]}
+>
+  {label}
+</a>
+
+<style>
+  .ac-link-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 3.375rem;
+    padding: var(--ac-spacing-2-5) var(--ac-spacing-6);
+    border: 0.09375rem solid rgb(var(--ac-primary));
+    border-radius: var(--ac-rounded-lg);
+    color: rgb(var(--ac-primary));
+    font-weight: var(--ac-font-bold);
+    text-align: center;
+    transition: background-color 0.15s;
+  }
+
+  .ac-link-btn--secondary:hover {
+    background: var(--ac-tint);
+  }
+
+  .ac-link-btn--primary {
+    background: rgb(var(--ac-primary));
+    color: rgb(var(--ac-on-primary));
+  }
+
+  .ac-link-btn--primary:hover {
+    background: rgb(var(--ac-primary-strong));
+    border-color: rgb(var(--ac-primary-strong));
+  }
+
+  .ac-link-btn[aria-disabled] {
+    opacity: 0.55;
+    pointer-events: none;
+  }
+</style>

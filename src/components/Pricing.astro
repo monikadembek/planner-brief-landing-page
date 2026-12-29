@@ -1,69 +1,50 @@
 ---
-import '../styles/globals.css'
 import { siteConfig } from '../config/site.config'
 import LandingSection from './LandingSection.astro'
 import SectionHeader from './SectionHeader.astro'
-import PricingBillingToggle from './PricingBillingToggle.astro'
-import PricingCard from './PricingCard.astro'
+import PricingFeatureList from './PricingFeatureList.astro'
+import BuyButton from './BuyButton.astro'
 
-const { pricing } = siteConfig
+const { pricing, purchase, brand } = siteConfig
 ---
 
-<LandingSection id="pricing" class="section ac-section-band--subtle">
-  <SectionHeader badge={pricing.badge} title={pricing.title} description={pricing.description}>
-    <PricingBillingToggle />
-  </SectionHeader>
-
-  <div class="ac-pricing__grid">
-    {pricing.plans.map((plan, i) => <PricingCard plan={plan} index={i} />)}
+<LandingSection id="price" class="section ac-section-band--subtle">
+  <SectionHeader title={pricing.title} />
+  <div class="ac-pricing">
+    <h3>{brand.name}</h3>
+    <p class="ac-pricing__amount">{purchase.price}</p>
+    <PricingFeatureList items={pricing.features} iconSize={20} />
+    <BuyButton />
+    <p class="ac-pricing__note">{pricing.note}</p>
   </div>
 </LandingSection>
 
 <style>
-  .ac-pricing__grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
+  .ac-pricing {
+    display: flex;
+    flex-direction: column;
     gap: var(--ac-spacing-6);
-    align-items: start;
+    width: min(100%, 34rem);
+    margin: 0 auto;
+    padding: clamp(1.5rem, 5vw, 2.5rem);
+    border: 0.1875rem solid var(--desk-ink);
+    border-radius: 1.125rem;
+    background: var(--ac-card-bg);
   }
 
-  @media (max-width: 48rem) {
-    .ac-pricing__grid {
-      grid-template-columns: 1fr;
-      max-width: 25rem;
-      align-self: center;
-    }
+  h3 {
+    font-size: var(--ac-text-xl);
   }
 
-  @media (min-width: 48.0625rem) and (max-width: 64rem) {
-    .ac-pricing__grid {
-      grid-template-columns: repeat(2, 1fr);
-    }
+  .ac-pricing__amount {
+    font-size: var(--ac-text-6xl);
+    font-weight: var(--ac-font-bold);
+    line-height: 1;
+  }
+
+  .ac-pricing__note {
+    color: var(--ac-text-muted);
+    font-size: var(--ac-text-sm);
+    overflow-wrap: anywhere;
   }
 </style>
-
-<script>
-  const toggle = document.querySelector<HTMLInputElement>('[data-pricing-toggle]')
-  const amounts = document.querySelectorAll('.ac-pricing__amount')
-  const labels = document.querySelectorAll('[data-toggle-label]')
-
-  const applyBilling = (isYearly: boolean) => {
-    amounts.forEach((el) => {
-      const monthly = el.getAttribute('data-monthly')
-      const yearly = el.getAttribute('data-yearly')
-      el.textContent = isYearly ? yearly : monthly
-    })
-
-    labels.forEach((label) => {
-      const isMonthly = label.getAttribute('data-toggle-label') === 'monthly'
-      label.classList.toggle(
-        'ac-pricing__toggle-label--active',
-        isYearly ? !isMonthly : isMonthly
-      )
-    })
-  }
-
-  toggle?.addEventListener('change', () => {
-    applyBilling(toggle.checked)
-  })
-</script>

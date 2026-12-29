@@ -1,0 +1,29 @@
+---
+import Layout from '../layouts/Layout.astro'
+import { siteConfig } from '../config/site.config'
+import '../styles/legal.css'
+
+const { brand, purchase } = siteConfig
+---
+
+<Layout title={`Refunds | ${brand.name}`} description={`How to get a refund for ${brand.name}.`}>
+  <article class="ac-legal">
+    <header class="ac-legal__header">
+      <h1 class="ac-legal__title">Refunds</h1>
+    </header>
+    <div class="ac-legal__body">
+      <p>If {brand.name} is not for you, you can get a refund within 14 days of buying.</p>
+      {
+        purchase.supportEmail ? (
+          <p>
+            Email <a href={`mailto:${purchase.supportEmail}`}>{purchase.supportEmail}</a> from the address you used at
+            checkout.
+          </p>
+        ) : (
+          <p>Contact us and mention the email address you used at checkout.</p>
+        )
+      }
+      <p>This does not limit any rights you have under the consumer law that applies to you.</p>
+    </div>
+  </article>
+</Layout>

@@ -25,7 +25,7 @@ const { trust } = siteConfig
     {
       trust.certifications && (
         <div class="ac-trust__certs animate-fade-in-up">
-          <p class="ac-trust__certs-label">Certified & Compliant with</p>
+          <p class="ac-trust__certs-label">{trust.certificationsLabel}</p>
           <div class="ac-trust__certs-row">
             {trust.certifications.map((cert) => (
               <div class="ac-trust__cert-pill">

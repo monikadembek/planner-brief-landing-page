@@ -1,0 +1,95 @@
+---
+import { siteConfig } from '../config/site.config'
+import LandingSection from './LandingSection.astro'
+import SectionHeader from './SectionHeader.astro'
+
+const { examples } = siteConfig
+---
+
+<LandingSection id="examples" class="section ac-section-band--subtle">
+  <SectionHeader title={examples.title} />
+
+  <div class="ac-examples__grid">
+    {
+      examples.items.map((example) => (
+        <article>
+          <figure>
+            <img src={example.image} alt={`Preview sketch of the ${example.name}`} width="900" height="1272" loading="lazy" />
+            <figcaption>{examples.imageNote}</figcaption>
+          </figure>
+          <h3>{example.name}</h3>
+          <h4>The choices</h4>
+          <ul>
+            {example.choices.map((choice) => (
+              <li>{choice}</li>
+            ))}
+          </ul>
+          <h4>From the prompt</h4>
+          <blockquote>{example.extract}</blockquote>
+        </article>
+      ))
+    }
+  </div>
+</LandingSection>
+
+<style>
+  .ac-examples__grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--ac-spacing-8);
+  }
+
+  img {
+    width: 100%;
+    border-radius: var(--ac-rounded-lg);
+    box-shadow: 0 0 0 0.0625rem var(--ac-border-color), 0 0.625rem 1.5rem -0.875rem rgb(40 50 70 / 0.5);
+  }
+
+  figcaption {
+    margin-top: var(--ac-spacing-3);
+    color: var(--ac-text-muted);
+    font-size: var(--ac-text-sm);
+    text-align: center;
+  }
+
+  h3 {
+    margin-top: var(--ac-spacing-6);
+    font-size: var(--ac-text-xl);
+  }
+
+  h4 {
+    margin: var(--ac-spacing-5) 0 var(--ac-spacing-2);
+    color: var(--ac-text-muted);
+    font-size: var(--ac-text-sm);
+  }
+
+  ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--ac-spacing-2);
+    list-style: none;
+  }
+
+  li {
+    padding: var(--ac-spacing-1) var(--ac-spacing-3);
+    border-radius: var(--ac-rounded-full);
+    background: var(--ac-tint);
+    font-size: var(--ac-text-sm);
+    font-weight: var(--ac-font-semibold);
+  }
+
+  blockquote {
+    padding: var(--ac-spacing-4);
+    border: 0.0625rem solid var(--ac-text-subtle);
+    border-radius: var(--ac-rounded-lg);
+    background: var(--ac-bg-muted);
+  }
+
+  @media (max-width: 48rem) {
+    .ac-examples__grid {
+      grid-template-columns: minmax(0, 26rem);
+      justify-content: center;
+      gap: var(--ac-spacing-12);
+    }
+  }
+</style>

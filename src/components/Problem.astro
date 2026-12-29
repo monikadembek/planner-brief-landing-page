@@ -1,0 +1,99 @@
+---
+import { siteConfig } from '../config/site.config'
+import LandingSection from './LandingSection.astro'
+import Icon from './Icon.astro'
+
+const { problem } = siteConfig
+---
+
+<LandingSection class="section ac-section-band--subtle">
+  <div class="ac-problem__intro">
+    <h2 class="section-title">{problem.title}</h2>
+    {problem.paragraphs.map((text) => <p>{text}</p>)}
+  </div>
+
+  <div class="ac-problem__columns">
+    <div class="ac-problem__quick">
+      <h3>{problem.quick.title}</h3>
+      <p>{problem.quick.text}</p>
+    </div>
+    <div class="ac-problem__detailed">
+      <h3>{problem.detailed.title}</h3>
+      <ul>
+        {
+          problem.detailed.items.map((item) => (
+            <li>
+              <Icon name="check" size={20} />
+              <span>{item}</span>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </div>
+</LandingSection>
+
+<style>
+  .ac-problem__intro {
+    display: grid;
+    gap: var(--ac-spacing-5);
+    max-width: 44rem;
+    font-size: var(--ac-text-lg);
+    line-height: 1.65;
+  }
+
+  .ac-problem__columns {
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: var(--ac-spacing-6);
+    align-items: start;
+  }
+
+  .ac-problem__quick,
+  .ac-problem__detailed {
+    padding: var(--ac-spacing-8);
+    border-radius: 1.125rem;
+  }
+
+  .ac-problem__quick {
+    border: 0.125rem dashed var(--ac-text-subtle);
+    color: var(--ac-text-muted);
+  }
+
+  .ac-problem__detailed {
+    border: 0.1875rem solid var(--desk-ink);
+    background: var(--ac-card-bg);
+  }
+
+  h3 {
+    margin-bottom: var(--ac-spacing-5);
+    font-size: var(--ac-text-lg);
+  }
+
+  ul {
+    display: grid;
+    gap: var(--ac-spacing-4);
+    list-style: none;
+  }
+
+  li {
+    display: flex;
+    gap: var(--ac-spacing-3);
+  }
+
+  li :global(svg) {
+    margin-top: 0.125rem;
+    color: rgb(var(--ac-primary));
+  }
+
+  @media (max-width: 48rem) {
+    .ac-problem__columns {
+      grid-template-columns: 1fr;
+    }
+
+    .ac-problem__quick,
+    .ac-problem__detailed {
+      padding: var(--ac-spacing-6);
+    }
+  }
+</style>

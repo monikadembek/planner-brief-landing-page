@@ -1,0 +1,58 @@
+---
+import { siteConfig } from '../config/site.config'
+import BuyButton from './BuyButton.astro'
+import deskPattern from '../assets/desk-pattern.svg?raw'
+
+const { closing } = siteConfig
+---
+
+{/* a plain card on the illustrated pattern, like the preview in the app */}
+<section class="ac-closing">
+  <div class="ac-closing__pattern" aria-hidden="true" set:html={deskPattern} />
+  <div class="ac-closing__card">
+    <h2 class="section-title">{closing.title}</h2>
+    <p class="ac-closing__text">{closing.description}</p>
+    <BuyButton />
+    <p class="ac-closing__note">{closing.note}</p>
+  </div>
+</section>
+
+<style>
+  .ac-closing {
+    position: relative;
+    overflow: hidden;
+    padding: var(--ac-spacing-24) var(--ac-container-padding);
+  }
+
+  .ac-closing__pattern {
+    position: absolute;
+    inset: 0;
+  }
+
+  .ac-closing__pattern :global(svg) {
+    display: block;
+  }
+
+  .ac-closing__card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--ac-spacing-5);
+    max-width: 40rem;
+    margin: 0 auto;
+    padding: clamp(1.75rem, 6vw, 3.5rem);
+    border-radius: 1.125rem;
+    background: var(--ac-card-bg);
+    box-shadow: 0 0 0 0.1875rem var(--desk-ink);
+    text-align: center;
+  }
+
+  .ac-closing__text {
+    font-size: var(--ac-text-lg);
+  }
+
+  .ac-closing__note {
+    color: var(--ac-text-muted);
+  }
+</style>

@@ -10,7 +10,7 @@
   z-index: calc(var(--ac-z-header) + 1);
   padding: var(--ac-spacing-3) var(--ac-spacing-4);
   background: var(--ac-gradient-primary);
-  color: rgb(var(--ac-white));
+  color: rgb(var(--ac-on-primary));
   border-radius: var(--ac-rounded-lg);
   font-size: var(--ac-text-sm);
   font-weight: var(--ac-font-semibold);
@@ -29,26 +29,25 @@
   --ac-transparent: transparent;
   --ac-current: currentColor;
   --ac-white: 255, 255, 255;
-  --ac-primary: 99, 102, 241;
-  --ac-secondary: 139, 92, 246;
-  --ac-dark: 15, 23, 42;
-  --ac-gray-50: 248, 250, 252;
-  --ac-gray-100: 241, 245, 249;
-  --ac-gray-200: 226, 232, 240;
-  --ac-gray-300: 203, 213, 225;
-  --ac-gray-400: 148, 163, 184;
-  --ac-gray-500: 100, 116, 139;
-  --ac-gray-600: 71, 85, 105;
-  --ac-gray-700: 51, 65, 85;
-  --ac-gray-800: 30, 41, 59;
-  --ac-gray-900: 15, 23, 42;
+  /* The colours of the Planner Brief Studio app. The accent changes in the dark theme below. */
+  --ac-primary: 204, 43, 52;
+  --ac-primary-strong: 173, 32, 41;
+  --ac-on-primary: 255, 255, 255;
+  --ac-secondary: 173, 32, 41;
+  --ac-dark: 20, 22, 29;
+  --ac-gray-50: 244, 247, 250;
+  --ac-gray-100: 236, 238, 244;
+  --ac-gray-200: 230, 234, 239;
+  --ac-gray-300: 170, 177, 193;
+  --ac-gray-400: 135, 146, 159;
+  --ac-gray-500: 93, 100, 120;
+  --ac-gray-600: 51, 56, 70;
+  --ac-gray-700: 39, 43, 55;
+  --ac-gray-800: 29, 32, 41;
+  --ac-gray-900: 29, 35, 51;
 
-  /* Gradient */
-  --ac-gradient-primary: linear-gradient(
-    135deg,
-    rgb(var(--ac-primary)),
-    rgb(var(--ac-secondary))
-  );
+  /* The app uses one flat accent, so this is a plain colour */
+  --ac-gradient-primary: rgb(var(--ac-primary));
 
   /* Hover states */
   --ac-primary-hover: rgba(var(--ac-primary), 0.9);
@@ -74,7 +73,7 @@
   --ac-outline-width: 0.125rem;
 
   /* Font */
-  --ac-font-sans: 'Inter', ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --ac-font-sans: 'Open Sans', ui-sans-serif, system-ui, -apple-system, sans-serif;
 
   /* Font size */
   --ac-text-xs: 0.75rem;
@@ -168,15 +167,23 @@
 :root,
 [data-theme='light'] {
   color-scheme: light;
-  --ac-bg: rgb(var(--ac-white));
-  --ac-bg-subtle: rgb(var(--ac-gray-50));
-  --ac-bg-muted: rgb(var(--ac-gray-100));
-  --ac-text: rgb(var(--ac-gray-900));
-  --ac-text-muted: rgb(var(--ac-gray-500));
-  --ac-text-subtle: rgb(var(--ac-gray-400));
-  --ac-border-color: rgb(var(--ac-gray-200));
-  --ac-card-bg: rgb(var(--ac-white));
-  --ac-card-border: rgb(var(--ac-gray-200));
+  --ac-bg: #f4f6f9;
+  --ac-bg-subtle: #fff;
+  --ac-bg-muted: #f4f7fa;
+  --ac-text: #1d2333;
+  --ac-text-muted: #5d6478;
+  --ac-text-subtle: #87929f;
+  --ac-border-color: #e6eaef;
+  --ac-card-bg: #fff;
+  --ac-card-border: #e6eaef;
+  --ac-tint: #fdeeee;
+
+  /* the illustrated pattern, src/assets/desk-pattern.svg */
+  --desk-paper: #fff;
+  --desk-ink: #15161b;
+  --desk-coral: #ff5a5a;
+  --desk-night: #15161b;
+  --desk-star: #fff;
 
   --ac-color-100: var(--ac-white);
   --ac-color-200: var(--ac-gray-100);
@@ -186,22 +193,33 @@
   --ac-color-600: var(--ac-gray-500);
   --ac-color-700: var(--ac-dark);
 
-  --ac-header-bg: rgba(var(--ac-white), 0.82);
+  --ac-header-bg: rgba(var(--ac-white), 0.94);
 }
 
 /* ---- Theme: Dark ---- */
 .dark,
 [data-theme='dark'] {
   color-scheme: dark;
-  --ac-bg: rgb(var(--ac-gray-900));
-  --ac-bg-subtle: rgb(var(--ac-gray-800));
-  --ac-bg-muted: rgb(var(--ac-gray-700));
-  --ac-text: rgb(var(--ac-gray-100));
-  --ac-text-muted: rgb(var(--ac-gray-400));
-  --ac-text-subtle: rgb(var(--ac-gray-600));
-  --ac-border-color: rgb(var(--ac-gray-700));
-  --ac-card-bg: rgb(var(--ac-gray-800));
-  --ac-card-border: rgb(var(--ac-gray-700));
+  --ac-primary: 255, 133, 133;
+  --ac-primary-strong: 255, 163, 163;
+  --ac-on-primary: 43, 10, 13;
+  --ac-secondary: 255, 163, 163;
+  --ac-bg: #14161d;
+  --ac-bg-subtle: #1d2029;
+  --ac-bg-muted: #272b37;
+  --ac-text: #eceef4;
+  --ac-text-muted: #aab1c1;
+  --ac-text-subtle: #7b8496;
+  --ac-border-color: #333846;
+  --ac-card-bg: #1d2029;
+  --ac-card-border: #333846;
+  --ac-tint: #3a2830;
+
+  --desk-paper: #2a2d39;
+  --desk-ink: #f3eeee;
+  --desk-coral: #b93d45;
+  --desk-night: #0d0e13;
+  --desk-star: #f3eeee;
 
   --ac-color-100: var(--ac-dark);
   --ac-color-200: var(--ac-gray-500);
@@ -211,7 +229,7 @@
   --ac-color-600: var(--ac-gray-100);
   --ac-color-700: var(--ac-white);
 
-  --ac-header-bg: rgba(var(--ac-gray-900), 0.82);
+  --ac-header-bg: rgba(var(--ac-gray-800), 0.94);
 }
 
 /* ---- Reset ---- */
@@ -227,6 +245,7 @@
 
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: 4.5rem;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
@@ -248,6 +267,16 @@ img {
 a {
   color: inherit;
   text-decoration: none;
+}
+
+:focus-visible {
+  outline: 0.1875rem solid rgb(var(--ac-primary));
+  outline-offset: 0.1875rem;
+}
+
+/* the black letters turn white and the red ones stay red, as in the app */
+[data-theme='dark'] .ac-logo {
+  filter: invert(1) hue-rotate(180deg);
 }
 
 /* ---- Utility Classes ---- */
@@ -306,6 +335,9 @@ a {
   font-size: var(--ac-text-4xl);
   font-weight: var(--ac-font-bold);
   line-height: var(--ac-leading-tight);
+  letter-spacing: -0.01em;
+  color: rgb(var(--ac-primary));
+  text-wrap: balance;
 }
 
 .section-description {
@@ -393,7 +425,11 @@ a {
   animation-delay: 0.8s;
 }
 
-@media (prefers-reduced-motion: reduce){
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
   .animate-fade-in-up {
     opacity: 1;
     transform: none;

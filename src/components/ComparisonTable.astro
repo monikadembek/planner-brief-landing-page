@@ -25,7 +25,7 @@ const { comparison } = siteConfig
             {comparison.columns.map((col) => (
               <th class:list={['ac-comparison__th', col.highlighted && 'ac-comparison__th--highlighted']}>
                 <div class="ac-comparison__col-header">
-                  {col.highlighted && <span class="ac-comparison__col-badge">Most Popular</span>}
+                  {col.highlighted && <span class="ac-comparison__col-badge">{comparison.highlightLabel}</span>}
                   <span class="ac-comparison__col-name">{col.name}</span>
                   {col.price && <span class="ac-comparison__col-price">{col.price}</span>}
                 </div>
@@ -235,13 +235,13 @@ const { comparison } = siteConfig
   .ac-comparison__cta-btn--primary {
     background: var(--ac-gradient-primary);
     border-color: transparent;
-    color: rgb(var(--ac-white));
+    color: rgb(var(--ac-on-primary));
   }
 
   .ac-comparison__cta-btn--primary:hover {
     opacity: 0.9;
     border-color: transparent;
-    color: rgb(var(--ac-white));
+    color: rgb(var(--ac-on-primary));
     transform: translateY(-0.0625rem);
     box-shadow: 0 0.25rem 1rem rgba(var(--ac-primary), 0.35);
   }

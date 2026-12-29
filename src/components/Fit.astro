@@ -1,0 +1,73 @@
+---
+import { siteConfig } from '../config/site.config'
+import LandingSection from './LandingSection.astro'
+import SectionHeader from './SectionHeader.astro'
+import Icon from './Icon.astro'
+
+const { fit } = siteConfig
+const columns = [
+  { ...fit.good, icon: 'check', class: 'ac-fit--good' },
+  { ...fit.bad, icon: 'clear', class: 'ac-fit--bad' },
+]
+---
+
+<LandingSection class="section">
+  <SectionHeader title={fit.title} />
+  <div class="ac-fit">
+    {
+      columns.map((column) => (
+        <div class={column.class}>
+          <h3>{column.title}</h3>
+          <ul>
+            {column.items.map((item) => (
+              <li>
+                <Icon name={column.icon} size={20} />
+                <span>{item}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      ))
+    }
+  </div>
+</LandingSection>
+
+<style>
+  .ac-fit {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(20rem, 100%), 1fr));
+    gap: var(--ac-spacing-6);
+  }
+
+  .ac-fit > div {
+    padding: var(--ac-spacing-8);
+    border: 0.0625rem solid var(--ac-card-border);
+    border-radius: 0.875rem;
+    background: var(--ac-card-bg);
+  }
+
+  h3 {
+    margin-bottom: var(--ac-spacing-5);
+    font-size: var(--ac-text-xl);
+  }
+
+  ul {
+    display: grid;
+    gap: var(--ac-spacing-4);
+    list-style: none;
+  }
+
+  li {
+    display: flex;
+    gap: var(--ac-spacing-3);
+  }
+
+  li :global(svg) {
+    margin-top: 0.125rem;
+    color: var(--ac-text-muted);
+  }
+
+  .ac-fit--good li :global(svg) {
+    color: rgb(var(--ac-primary));
+  }
+</style>
