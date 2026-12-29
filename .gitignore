@@ -32,3 +32,5 @@ CLAUDE.md
 
 private/
 docs/landing-page-content.md
+# Local Netlify folder
+.netlify
