@@ -58,7 +58,7 @@ const newsletterDemoOnly = !rawNewsletterAction && !newsletterNetlify
           </form>
 
           <p class="ac-newsletter__note">
-            Free 14-day trial. No credit card required.
+            {newsletter.note}
           </p>
         </div>
       </div>
@@ -100,7 +100,7 @@ const newsletterDemoOnly = !rawNewsletterAction && !newsletterNetlify
   .ac-newsletter__blob--1 {
     width: 25rem;
     height: 25rem;
-    background: rgb(var(--ac-white));
+    background: rgb(var(--ac-on-primary));
     top: -6.25rem;
     right: -6.25rem;
   }
@@ -141,13 +141,13 @@ const newsletterDemoOnly = !rawNewsletterAction && !newsletterNetlify
   .ac-newsletter__title {
     font-size: var(--ac-text-4xl);
     font-weight: var(--ac-font-bold);
-    color: rgb(var(--ac-white));
+    color: rgb(var(--ac-on-primary));
     line-height: var(--ac-leading-tight);
   }
 
   .ac-newsletter__description {
     font-size: var(--ac-text-lg);
-    color: rgba(var(--ac-white), 0.8);
+    color: rgba(var(--ac-on-primary), 0.8);
     line-height: var(--ac-leading-relaxed);
   }
 
@@ -169,7 +169,7 @@ const newsletterDemoOnly = !rawNewsletterAction && !newsletterNetlify
     font-size: var(--ac-text-sm);
     font-weight: var(--ac-font-semibold);
     color: rgb(var(--ac-primary));
-    background: rgb(var(--ac-white));
+    background: rgb(var(--ac-on-primary));
     border: none;
     border-radius: var(--ac-rounded-xl);
     cursor: pointer;
@@ -186,7 +186,7 @@ const newsletterDemoOnly = !rawNewsletterAction && !newsletterNetlify
 
   .ac-newsletter__note {
     font-size: var(--ac-text-xs);
-    color: rgba(var(--ac-white), 0.6);
+    color: rgba(var(--ac-on-primary), 0.6);
     text-align: center;
   }
 

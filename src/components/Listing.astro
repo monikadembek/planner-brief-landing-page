@@ -1,0 +1,57 @@
+---
+import { siteConfig } from '../config/site.config'
+import LandingSection from './LandingSection.astro'
+
+const { listing } = siteConfig
+---
+
+<LandingSection class="section">
+  <div class="ac-listing">
+    <div class="ac-listing__text">
+      <h2 class="section-title">{listing.title}</h2>
+      <p>{listing.intro}</p>
+      <ul>
+        {listing.items.map((item) => <li><strong>{item.title}</strong> {item.text}</li>)}
+      </ul>
+      <p>{listing.text}</p>
+    </div>
+    <img src={listing.image.src} alt={listing.image.alt} width="1500" height="1080" loading="lazy" />
+  </div>
+</LandingSection>
+
+<style>
+  .ac-listing {
+    display: grid;
+    grid-template-columns: 1fr 1.15fr;
+    gap: var(--ac-spacing-12);
+    align-items: center;
+  }
+
+  .ac-listing__text {
+    display: grid;
+    gap: var(--ac-spacing-5);
+    line-height: 1.65;
+  }
+
+  ul {
+    display: grid;
+    gap: var(--ac-spacing-3);
+    padding-left: var(--ac-spacing-5);
+  }
+
+  li::marker {
+    color: rgb(var(--ac-primary));
+  }
+
+  img {
+    width: 100%;
+    border: 0.1875rem solid var(--desk-ink);
+    border-radius: 1.125rem;
+  }
+
+  @media (max-width: 60rem) {
+    .ac-listing {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

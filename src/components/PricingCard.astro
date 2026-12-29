@@ -10,6 +10,7 @@ export interface PricingPlan {
   monthlyPrice: number
   yearlyPrice: number
   featured?: boolean
+  featuredLabel: string
   features: string[]
   cta: { label: string; href: string }
 }
@@ -32,7 +33,7 @@ const { plan, index } = Astro.props
   {
     plan.featured && (
       <div class="ac-pricing__popular">
-        <Badge label="Most Popular" variant="gradient" size="small" />
+        <Badge label={plan.featuredLabel} variant="gradient" size="small" />
       </div>
     )
   }
@@ -170,12 +171,12 @@ const { plan, index } = Astro.props
   .ac-pricing__cta--featured {
     background: var(--ac-gradient-primary);
     border-color: transparent;
-    color: rgb(var(--ac-white));
+    color: rgb(var(--ac-on-primary));
   }
 
   .ac-pricing__cta--featured:hover {
     opacity: 0.9;
-    color: rgb(var(--ac-white));
+    color: rgb(var(--ac-on-primary));
     box-shadow: 0 0.25rem 0.75rem rgba(var(--ac-primary), 0.4);
   }
 

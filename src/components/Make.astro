@@ -1,0 +1,63 @@
+---
+import { siteConfig } from '../config/site.config'
+import LandingSection from './LandingSection.astro'
+import SectionHeader from './SectionHeader.astro'
+import Icon from './Icon.astro'
+
+const { make } = siteConfig
+---
+
+<LandingSection class="section">
+  <SectionHeader title={make.title} />
+  <ul class="ac-make__list">
+    {
+      make.items.map((item) => (
+        <li>
+          <Icon name={item.icon} size={32} />
+          <p>
+            <strong>{item.title}</strong> {item.text}
+          </p>
+        </li>
+      ))
+    }
+  </ul>
+  <p class="ac-make__text">{make.text}</p>
+</LandingSection>
+
+<style>
+  .ac-make__list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(15rem, 100%), 1fr));
+    gap: var(--ac-spacing-6);
+    list-style: none;
+  }
+
+  li {
+    display: flex;
+    flex-direction: column;
+    gap: var(--ac-spacing-4);
+    padding: var(--ac-spacing-6);
+    border: 0.0625rem solid var(--ac-card-border);
+    border-radius: 0.875rem;
+    background: var(--ac-card-bg);
+    color: var(--ac-text-muted);
+  }
+
+  li :global(svg) {
+    color: rgb(var(--ac-primary));
+  }
+
+  strong {
+    display: block;
+    color: var(--ac-text);
+    font-size: var(--ac-text-lg);
+  }
+
+  .ac-make__text {
+    max-width: 44rem;
+    margin: 0 auto;
+    font-size: var(--ac-text-lg);
+    line-height: 1.65;
+    text-align: center;
+  }
+</style>

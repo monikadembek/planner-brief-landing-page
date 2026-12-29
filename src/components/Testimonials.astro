@@ -23,7 +23,7 @@ const { testimonials } = siteConfig
             <div class="ac-testimonial__card">
               <div class="ac-testimonial__body">
                 <div class="ac-testimonial__stars">
-                  {[...Array(5)].map(() => (
+                  {Array.from({ length: item.stars }).map(() => (
                     <Icon name="star" size={18} class="ac-icon--testimonial-star" />
                   ))}
                 </div>

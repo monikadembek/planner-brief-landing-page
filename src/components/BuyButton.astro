@@ -1,0 +1,17 @@
+---
+import { siteConfig } from '../config/site.config'
+import LinkButton from './LinkButton.astro'
+
+const { stripePaymentLink, buyLabel } = siteConfig.purchase
+---
+
+<LinkButton href={stripePaymentLink || undefined} label={buyLabel} />
+{!stripePaymentLink && <p class="ac-buy-note">Checkout is not open yet.</p>}
+
+<style>
+  .ac-buy-note {
+    color: var(--ac-text-muted);
+    font-size: var(--ac-text-sm);
+    text-align: center;
+  }
+</style>

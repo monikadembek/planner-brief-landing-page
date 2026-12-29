@@ -29,3 +29,6 @@ Thumbs.db
 # Claude Code
 CLAUDE.md
 .claude/
+
+docs/index.html
+docs/landing-page-content.md

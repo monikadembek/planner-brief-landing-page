@@ -21,18 +21,17 @@ export const siteConfigSchema = z.looseObject({
   }),
   seo: z.object({
     siteUrl: z.url(),
+    description: z.string().min(1),
     defaultOgImage: z.string().optional(),
     twitterHandle: z.string().optional(),
     lang: z.string().min(2),
   }),
-  forms: z
-    .object({
-      contactAction: z.string().optional(),
-      newsletterAction: z.string().optional(),
-      contactNetlify: z.boolean().optional(),
-      newsletterNetlify: z.boolean().optional(),
-    })
-    .optional(),
+  purchase: z.object({
+    stripePaymentLink: z.union([z.literal(''), z.url({ protocol: /^https$/ })]),
+    supportEmail: z.union([z.literal(''), z.email()]),
+    price: z.string().min(1),
+    buyLabel: z.string().min(1),
+  }),
 })
 
 export type SiteConfigInput = z.input<typeof siteConfigSchema>

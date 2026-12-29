@@ -1,6 +1,6 @@
-# Astrolify — Astro SaaS Starter
+# Planner Brief Studio landing page
 
-A premium SaaS landing page template built with [Astro](https://astro.build). Fully configurable from a single file, dark/light mode, CSS scroll-snap slider, and zero JS frameworks.
+The page that presents and sells Planner Brief Studio, built with [Astro](https://astro.build) from the Astrolify starter.
 
 ## Stack
 
@@ -20,13 +20,17 @@ Open [http://localhost:4321](http://localhost:4321).
 
 ## Configuration
 
-All content lives in one file:
+All content lives in `src/config/site.config.ts`. Fill in the three values at the top before publishing:
 
-```
-src/config/site.config.ts
-```
+- `stripePaymentLink`: until it is set, the buy buttons are disabled and say that checkout is not open yet
+- `supportEmail`: until it is set, the page says "contact us" and has no Contact link
+- `siteUrl`: also change the address in `public/robots.txt`
 
-Edit brand, navigation, hero, stats, logo cloud, features, pricing, testimonials, FAQ, and footer sections without touching any component.
+Never put the app file (`docs/index.html`) in `public/`: everything there can be downloaded for free.
+
+## Sections that are not on the page
+
+Testimonials, Team, Roadmap and other spare sections are in `src/components/`. Their text is in `src/config/placeholder.config.ts`, marked `[PLACEHOLDER]`. To use one, replace its text and add the component to `src/pages/index.astro`.
 
 ## Project structure
 

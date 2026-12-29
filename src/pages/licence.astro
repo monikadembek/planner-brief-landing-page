@@ -1,0 +1,33 @@
+---
+import Layout from '../layouts/Layout.astro'
+import { siteConfig } from '../config/site.config'
+import '../styles/legal.css'
+
+const { name } = siteConfig.brand
+---
+
+<Layout title={`Licence | ${name}`} description={`What you may do with ${name} and the planners you make with it.`}>
+  <article class="ac-legal">
+    <header class="ac-legal__header">
+      <h1 class="ac-legal__title">Licence</h1>
+    </header>
+    <div class="ac-legal__body">
+      <p>One purchase of {name} is a licence for one person.</p>
+      <section class="ac-legal__section">
+        <h2>You may</h2>
+        <ul>
+          <li>use the app to make as many prompts as you like</li>
+          <li>sell the planners you make with those prompts, as often as you like</li>
+        </ul>
+      </section>
+      <section class="ac-legal__section">
+        <h2>You may not</h2>
+        <ul>
+          <li>resell the app</li>
+          <li>share the app file with other people</li>
+        </ul>
+      </section>
+      <p>The terms of your AI tool and the rules of your shop also apply to the planners you make.</p>
+    </div>
+  </article>
+</Layout>

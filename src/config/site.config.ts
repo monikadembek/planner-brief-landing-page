@@ -1,37 +1,56 @@
 /**
- * ===================================================
  * SITE CONFIGURATION
- * ===================================================
- * Edit this file to customize the entire landing page.
- * No need to touch any component code.
- * ===================================================
+ * All text and settings of the landing page. The source text is docs/landing-page-content.md.
  */
 
 import { siteConfigSchema } from './site.config.schema'
+import { placeholderSections } from './placeholder.config'
+
+/** ---- Fill these in before publishing ---- */
+
+/** Stripe Payment Link, e.g. https://buy.stripe.com/... While empty, the buy button is shown as not available. */
+const stripePaymentLink: string = ''
+/** Address for questions and refunds. While empty, the page says "contact us" and hides the Contact link. */
+const supportEmail: string = 'tshirtsclub.contact@gmail.com'
+/** The real address of this site. Also update public/robots.txt. */
+const siteUrl = 'https://your-domain.com'
+
+const price = '$27'
+const buyLabel = `Get Planner Brief Studio for ${price}`
 
 const siteConfigRaw = {
-  /** ---- Brand ---- */
+  /** Text of the sections that are not on the page */
+  ...placeholderSections,
+
   brand: {
-    name: 'Astrolify',
-    tagline: 'Ship your SaaS faster',
+    name: 'Planner Brief Studio',
+    tagline: 'AI Prompt Builder for Digital Planners',
     logo: '/logo.svg',
   },
 
-  /** ---- Navigation ---- */
-  nav: {
-    links: [
-      { label: 'Features', href: '#features' },
-      { label: 'Integrations', href: '#integrations' },
-      { label: 'Pricing', href: '#pricing' },
-      { label: 'Blog', href: '#blog' },
-    ],
-    cta: { label: 'Get Started', href: '#pricing' },
+  purchase: {
+    stripePaymentLink,
+    supportEmail,
+    price,
+    buyLabel,
   },
 
-  /** ---- SEO & language (@astrojs/sitemap uses seo.siteUrl) ---- */
+  nav: {
+    links: [
+      { label: 'How it works', href: '/#how-it-works' },
+      { label: 'What you get', href: '/#what-you-get' },
+      { label: 'Examples', href: '/#examples' },
+      { label: 'Price', href: '/#price' },
+      { label: 'Questions', href: '/#questions' },
+    ],
+    cta: { label: 'Get the app', href: '/#price' },
+  },
+
   seo: {
-    siteUrl: 'https://your-domain.com',
-    defaultOgImage: '/favicon.svg',
+    siteUrl,
+    description:
+      'Choose the type, pages, sections and style of your planner. Get a detailed prompt for ChatGPT, Claude, Gemini or Canva AI, plus prompts for your shop listing.',
+    defaultOgImage: '/images/og.png',
     twitterHandle: undefined as string | undefined,
     lang: 'en',
   },
@@ -45,597 +64,293 @@ const siteConfigRaw = {
     src: 'https://cloud.umami.is/script.js' as string,
   },
 
-  /**
-   * ---- Forms ----
-   * Demo: leave actions empty and Netlify flags false — components show a fake success state.
-   * Real POST: set contactAction / newsletterAction to your endpoint.
-   * Netlify Forms: set contactNetlify / newsletterNetlify to true and deploy on Netlify.
-   */
-  forms: {
-    contactAction: '',
-    newsletterAction: '',
-    contactNetlify: false,
-    newsletterNetlify: false,
-  },
-
-  /** ---- Hero Section ---- */
   hero: {
-    badge: 'New: v2.0 is here',
-    title: 'Build your next SaaS\nin record time',
+    title: 'Design your planner.\nGet the prompt.',
     description:
-      'Stop wasting months building from scratch. Our platform gives you everything you need to launch, grow, and scale your SaaS business.',
-    primaryCta: { label: 'Start Free Trial', href: '#pricing' },
-    secondaryCta: { label: 'See Demo', href: '#features' },
-    stats: [
-      { value: '10K+', label: 'Active users' },
-      { value: '99.9%', label: 'Uptime' },
-      { value: '4.9/5', label: 'Rating' },
-    ],
-  },
-
-  /** ---- Stats Section (optional) ---- */
-  stats: {
-    items: [
-      { value: '10K+', label: 'Active Users' },
-      { value: '99.9%', label: 'Uptime SLA' },
-      { value: '$50M+', label: 'Revenue Processed' },
-      { value: '150+', label: 'Countries' },
-    ],
-  },
-
-  /** ---- LogoCloud Section (optional) ---- */
-  logocloud: {
-    title: 'Trusted by leading companies worldwide',
-    logos: [
-      { name: 'Stripe',  id: 'stripe'  },
-      { name: 'GitHub',  id: 'github'  },
-      { name: 'Slack',   id: 'slack'   },
-      { name: 'Figma',   id: 'figma'   },
-      { name: 'Vercel',  id: 'vercel'  },
-      { name: 'Notion',  id: 'notion'  },
-      { name: 'Linear',  id: 'linear'  },
-      { name: 'Zapier',  id: 'zapier'  },
-    ],
-  },
-
-  /** ---- How It Works Section (optional) ---- */
-  howItWorks: {
-    badge: 'Process',
-    title: 'Get started in 3 simple steps',
-    description: 'Launch your product faster than ever',
-    steps: [
-      {
-        number: 1,
-        title: 'Sign Up',
-        description: 'Create your account in seconds and start building your SaaS product with our powerful tools.',
-      },
-      {
-        number: 2,
-        title: 'Build & Configure',
-        description: 'Use our intuitive builder to create features, set up integrations, and customize your workspace.',
-      },
-      {
-        number: 3,
-        title: 'Launch & Scale',
-        description: 'Deploy your product live and start growing. We handle the infrastructure so you focus on users.',
-      },
-    ],
-  },
-
-  /** ---- Features Section ---- */
-  features: {
-    badge: 'Features',
-    title: 'Everything you need to succeed',
-    description: 'Powerful tools designed to help you build, launch, and scale.',
-    items: [
-      {
-        icon: 'rocket',
-        title: 'Lightning Fast',
-        description:
-          'Optimized for speed with edge computing and smart caching. Your users will feel the difference.',
-      },
-      {
-        icon: 'shield',
-        title: 'Enterprise Security',
-        description:
-          'Bank-grade encryption, SOC2 compliance, and advanced threat protection built-in.',
-      },
-      {
-        icon: 'chart',
-        title: 'Advanced Analytics',
-        description:
-          'Real-time dashboards, custom reports, and AI-powered insights to drive growth.',
-      },
-      {
-        icon: 'puzzle',
-        title: 'Easy Integrations',
-        description:
-          'Connect with 100+ tools you already use. Zapier, Slack, Stripe, and more.',
-      },
-      {
-        icon: 'users',
-        title: 'Team Collaboration',
-        description:
-          'Built-in roles, permissions, and real-time collaboration for your entire team.',
-      },
-      {
-        icon: 'headset',
-        title: '24/7 Support',
-        description:
-          'Our expert team is always available via chat, email, or phone whenever you need help.',
-      },
-    ],
-  },
-
-  /** ---- Pricing Section ---- */
-  pricing: {
-    badge: 'Pricing',
-    title: 'Simple, transparent pricing',
-    description: 'No hidden fees. No surprises. Cancel anytime.',
-    plans: [
-      {
-        name: 'Starter',
-        description: 'Perfect for side projects',
-        monthlyPrice: 19,
-        yearlyPrice: 190,
-        featured: false,
-        features: [
-          '5 Projects',
-          '10GB Storage',
-          'Basic Analytics',
-          'Email Support',
-          'API Access',
-        ],
-        cta: { label: 'Start Free', href: '#' },
-      },
-      {
-        name: 'Pro',
-        description: 'For growing businesses',
-        monthlyPrice: 49,
-        yearlyPrice: 490,
-        featured: true,
-        features: [
-          'Unlimited Projects',
-          '100GB Storage',
-          'Advanced Analytics',
-          'Priority Support',
-          'API Access',
-          'Custom Integrations',
-          'Team Collaboration',
-        ],
-        cta: { label: 'Start Free Trial', href: '#' },
-      },
-      {
-        name: 'Enterprise',
-        description: 'For large organizations',
-        monthlyPrice: 149,
-        yearlyPrice: 1490,
-        featured: false,
-        features: [
-          'Everything in Pro',
-          'Unlimited Storage',
-          'Custom Analytics',
-          'Dedicated Support',
-          'SLA Agreement',
-          'SSO & SAML',
-          'On-premise Option',
-        ],
-        cta: { label: 'Contact Sales', href: '#' },
-      },
-    ],
-  },
-
-  /** ---- Testimonials Section ---- */
-  testimonials: {
-    badge: 'Testimonials',
-    title: 'Loved by teams worldwide',
-    description: 'See what our customers have to say about us.',
-    items: [
-      {
-        name: 'Sarah Chen',
-        role: 'CTO at TechFlow',
-        avatar: 'https://i.pravatar.cc/150?img=1',
-        text: 'This platform transformed how we build products. We shipped 3x faster and our team loves the developer experience.',
-      },
-      {
-        name: 'Marcus Johnson',
-        role: 'Founder at LaunchPad',
-        avatar: 'https://i.pravatar.cc/150?img=3',
-        text: 'The best investment we made this year. ROI was visible within the first month. Incredible support team too.',
-      },
-      {
-        name: 'Elena Rodriguez',
-        role: 'VP Engineering at ScaleUp',
-        avatar: 'https://i.pravatar.cc/150?img=5',
-        text: 'We evaluated 10+ solutions and this was the clear winner. The integrations alone saved us hundreds of hours.',
-      },
-      {
-        name: 'David Kim',
-        role: 'Product Lead at NextGen',
-        avatar: 'https://i.pravatar.cc/150?img=8',
-        text: 'Finally a tool that understands what developers need. Clean API, great docs, and it just works.',
-      },
-    ],
-  },
-
-  /** ---- FAQ Section ---- */
-  faq: {
-    badge: 'FAQ',
-    title: 'Frequently asked questions',
-    description: "Can't find what you're looking for? Contact our support team.",
-    items: [
-      {
-        question: 'How does the free trial work?',
-        answer:
-          'You get full access to all Pro features for 14 days. No credit card required. At the end of the trial, choose the plan that works best for you.',
-      },
-      {
-        question: 'Can I change my plan later?',
-        answer:
-          'Absolutely! You can upgrade or downgrade your plan at any time. Changes take effect immediately and we prorate your billing.',
-      },
-      {
-        question: 'Is there a setup fee?',
-        answer:
-          'No setup fees, no hidden costs. You only pay the subscription price shown on this page.',
-      },
-      {
-        question: 'Do you offer refunds?',
-        answer:
-          'Yes, we offer a 30-day money-back guarantee. If you are not satisfied, contact us for a full refund.',
-      },
-      {
-        question: 'What integrations do you support?',
-        answer:
-          'We support 100+ integrations including Slack, Stripe, GitHub, Zapier, HubSpot, Salesforce, and many more. Custom integrations are available on Enterprise plans.',
-      },
-    ],
-  },
-
-  /** ---- Comparison Table Section ---- */
-  comparison: {
-    badge: 'Compare',
-    title: 'How we stack up',
-    description: 'See how Astrolify compares to the competition.',
-    columns: [
-      { name: 'Basic', price: 'Free forever', highlighted: false, cta: { label: 'Get Started', href: '#' } },
-      { name: 'Pro', price: '$49 / month', highlighted: true, cta: { label: 'Start Trial', href: '#' } },
-      { name: 'Enterprise', price: 'Custom', highlighted: false, cta: { label: 'Contact Sales', href: '#' } },
-    ],
-    rows: [
-      { feature: 'Projects', tooltip: 'Number of active projects', values: ['3', 'Unlimited', 'Unlimited'] },
-      { feature: 'Team members', values: ['1', '10', 'Unlimited'] },
-      { feature: 'Storage', values: ['5 GB', '100 GB', '1 TB'] },
-      { feature: 'Analytics', values: [false, true, true] },
-      { feature: 'API access', values: [false, true, true] },
-      { feature: 'Custom integrations', values: [false, false, true] },
-      { feature: 'SSO / SAML', values: [false, false, true] },
-      { feature: 'SLA & dedicated support', values: [false, false, true] },
-      { feature: 'Priority support', values: [false, true, true] },
-    ],
-  },
-
-  /** ---- Integrations Showcase ---- */
-  integrations: {
-    badge: 'Integrations',
-    title: 'Connects with your stack',
-    description: 'Over 100+ integrations to plug into tools you already love.',
-    categories: [
-      { id: 'payments',  label: 'Payments'    },
-      { id: 'comms',     label: 'Comms'       },
-      { id: 'devtools',  label: 'Dev Tools'   },
-      { id: 'analytics', label: 'Analytics'   },
-      { id: 'crm',       label: 'CRM'         },
-    ],
-    items: [
-      { name: 'Stripe',      icon: 'key',          category: 'payments',  categoryLabel: 'Payments',  description: 'Accept payments and manage subscriptions.' },
-      { name: 'PayPal',      icon: 'shield',       category: 'payments',  categoryLabel: 'Payments',  description: 'One-click checkout with 400M+ buyers.' },
-      { name: 'Slack',       icon: 'send',         category: 'comms',     categoryLabel: 'Comms',     description: 'Send alerts and reports to your Slack channels.' },
-      { name: 'Intercom',    icon: 'headset',      category: 'comms',     categoryLabel: 'Comms',     description: 'Live chat and customer support inbox.' },
-      { name: 'GitHub',      icon: 'code-clipboard', category: 'devtools', categoryLabel: 'Dev Tools', description: 'Trigger deployments from pull requests.' },
-      { name: 'Vercel',      icon: 'rocket',       category: 'devtools',  categoryLabel: 'Dev Tools', description: 'One-click deploy and preview branches.' },
-      { name: 'Zapier',      icon: 'puzzle',       category: 'devtools',  categoryLabel: 'Dev Tools', description: 'Automate workflows with 5,000+ apps.' },
-      { name: 'Mixpanel',    icon: 'chart',        category: 'analytics', categoryLabel: 'Analytics', description: 'Product analytics and user behaviour tracking.' },
-      { name: 'HubSpot',     icon: 'users',        category: 'crm',       categoryLabel: 'CRM',       description: 'Sync contacts, deals and pipeline data.' },
-      { name: 'Salesforce',  icon: 'star',         category: 'crm',       categoryLabel: 'CRM',       description: 'Enterprise CRM with deep two-way sync.' },
-      { name: 'Notion',      icon: 'note',         category: 'devtools',  categoryLabel: 'Dev Tools', description: 'Sync docs and wikis with your workspace.' },
-      { name: 'Linear',      icon: 'check-circle', category: 'devtools',  categoryLabel: 'Dev Tools', description: 'Issue tracking built for fast-moving teams.' },
-    ],
-    cta: {
-      text: "Don't see your tool?",
-      label: 'Request an integration',
-      href: '#contact',
+      'Planner Brief Studio turns your choices into a detailed prompt for a printable or digital planner. Paste it into ChatGPT, Claude, Gemini or Canva AI, which then makes the planner.',
+    primaryCta: { label: buyLabel, href: '/#price' },
+    secondaryCta: { label: 'See how it works', href: '/#how-it-works' },
+    note: 'One-time payment. No subscription. No account needed.',
+    image: {
+      src: '/images/builder.webp',
+      alt: 'The Planner Brief Studio builder, with the form on the left and a preview sketch of an ADHD planner on the right',
     },
   },
 
-  /** ---- Contact Section ---- */
-  contact: {
-    badge: 'Contact',
-    title: "Let's talk",
-    description:
-      "Have a question or ready to get started? Our team replies within 24 hours on business days.",
-    channels: [
-      { icon: 'mail',      label: 'Email us',     href: 'mailto:hello@astrolify.io', value: 'hello@astrolify.io' },
-      { icon: 'headset',   label: 'Live chat',    href: '#',                          value: 'Open in the bottom-right' },
-      { icon: 'satellite', label: 'Headquarters', href: '#',                          value: 'San Francisco, CA' },
+  problem: {
+    title: '"Make me an ADHD planner" is not enough',
+    paragraphs: [
+      'A short prompt leaves the AI to guess everything that matters: which pages to include, what goes on them, how much room there is to write, and where the links lead. You then spend the rest of the chat correcting it.',
+      'A good planner prompt answers those questions first. Writing one by hand is slow, and you start again for every new planner.',
     ],
-    topics: [
-      { label: 'General inquiry',   value: 'general'  },
-      { label: 'Sales & pricing',   value: 'sales'    },
-      { label: 'Technical support', value: 'support'  },
-      { label: 'Partnership',       value: 'partners' },
-      { label: 'Other',             value: 'other'    },
-    ],
-    cta: 'Send Message',
+    quick: { title: 'A quick prompt', text: '"Make me an ADHD planner."' },
+    detailed: {
+      title: 'A prompt from Planner Brief Studio',
+      items: [
+        'Every page listed, with its purpose and number of copies',
+        '"Text is at least 9 pt, and every writing row is at least 9 mm high."',
+        '"On a daily page, the week tab opens that day\'s own week, not week 1."',
+        '"Do not create the planner yet. First review the sections and pages above."',
+      ],
+    },
   },
 
-  /** ---- Team Section ---- */
-  team: {
-    badge: 'Team',
-    title: 'Meet the builders',
-    description: 'A passionate team on a mission to make SaaS development effortless.',
-    members: [
+  howItWorks: {
+    title: 'From idea to finished planner in three steps',
+    steps: [
       {
-        name: 'Alex Rivera',
-        role: 'CEO & Co-founder',
-        bio: 'Previously led product at Stripe. Obsessed with developer experience.',
-        avatar: 'https://i.pravatar.cc/150?img=11',
-        socials: [
-          { platform: 'Twitter', icon: 'twitter', href: '#' },
-          { platform: 'LinkedIn', icon: 'linkedin', href: '#' },
-        ],
+        number: 1,
+        title: 'Choose',
+        description:
+          'Start from a ready-made idea or a blank form. Pick the planner type, audience, pages, sections and look. The preview sketch changes as you go.',
       },
       {
-        name: 'Mia Chen',
-        role: 'CTO & Co-founder',
-        bio: 'Ex-Google engineer. Built infra that serves billions of requests daily.',
-        avatar: 'https://i.pravatar.cc/150?img=5',
-        socials: [
-          { platform: 'Twitter', icon: 'twitter', href: '#' },
-          { platform: 'GitHub', icon: 'github', href: '#' },
-        ],
+        number: 2,
+        title: 'Generate',
+        description:
+          'Press one button to get a prompt written for the AI tool you chose. You can edit it before you copy it.',
       },
       {
-        name: 'Jordan Lee',
-        role: 'Head of Design',
-        bio: 'Crafts pixel-perfect interfaces that convert visitors into customers.',
-        avatar: 'https://i.pravatar.cc/150?img=15',
-        socials: [
-          { platform: 'Twitter', icon: 'twitter', href: '#' },
-        ],
-      },
-      {
-        name: 'Sam Patel',
-        role: 'Head of Growth',
-        bio: 'Scaled 3 SaaS companies from zero to $10M ARR. Loves data.',
-        avatar: 'https://i.pravatar.cc/150?img=8',
-        socials: [
-          { platform: 'LinkedIn', icon: 'linkedin', href: '#' },
-        ],
+        number: 3,
+        title: 'Paste and check',
+        description:
+          'ChatGPT, Claude and Gemini first suggest improvements and wait for your approval, then make the planner. Canva AI starts designing straight away. Check the result and ask for corrections in the same chat.',
       },
     ],
+    note: {
+      label: 'Important:',
+      text: 'the app writes the prompt. Your AI tool makes the planner, so you need access to one. To get good results it is recommended to use higher, more capable models, like Claude Opus, Gemini or ChatGPT Pro models.',
+    },
   },
 
-  /** ---- Trust Badges Section ---- */
-  trust: {
-    badge: 'Security',
-    title: 'Enterprise-grade security & compliance',
-    description: 'Your data is protected by the highest industry standards.',
-    badges: [
+  make: {
+    title: 'One page or a whole year',
+    items: [
+      { icon: 'note', title: 'Single-page planners', text: 'to print or fill in' },
       {
-        icon: 'shield',
-        label: 'SOC 2 Type II',
-        description: 'Independently audited security controls and practices.',
+        icon: 'calendar',
+        title: 'Multi-page planners',
+        text: 'for one, three, six or twelve months, or as a template set with one of each page',
       },
       {
-        icon: 'lock',
-        label: 'End-to-End Encryption',
-        description: 'AES-256 encryption at rest and TLS 1.3 in transit.',
-      },
-      {
-        icon: 'eye-off',
-        label: 'GDPR Compliant',
-        description: 'Full compliance with EU data protection regulations.',
-      },
-      {
-        icon: 'check-circle',
-        label: '99.9% Uptime SLA',
-        description: 'Guaranteed availability backed by financial SLA.',
-      },
-      {
-        icon: 'users',
-        label: 'Role-Based Access',
-        description: 'Granular permissions so the right people see the right data.',
-      },
-      {
-        icon: 'download',
-        label: 'Daily Backups',
-        description: 'Automated backups with point-in-time restore.',
-      },
-    ],
-    certifications: [
-      { name: 'ISO 27001', icon: 'shield' },
-      { name: 'HIPAA Ready', icon: 'lock' },
-      { name: 'GDPR', icon: 'check-circle' },
-      { name: 'CCPA', icon: 'check-circle' },
-      { name: 'PCI DSS', icon: 'key' },
-    ],
-  },
-
-  /** ---- Feature Tabs Section ---- */
-  featureTabs: {
-    badge: 'Platform',
-    title: 'One platform, endless possibilities',
-    description: 'Everything your team needs to ship fast and grow reliably.',
-    tabs: [
-      {
-        label: 'Analytics',
         icon: 'chart',
-        summary: 'Real-time dashboards and AI-powered insights to guide every decision.',
-        cta: { label: 'Explore Analytics', href: '#features' },
-        features: [
-          { icon: 'chart',    title: 'Real-time dashboards', description: 'Monitor KPIs live with customizable widgets and charts.' },
-          { icon: 'rocket',   title: 'Funnel analysis',      description: 'Identify drop-off points and optimise your conversion flow.' },
-          { icon: 'users',    title: 'User cohorts',         description: 'Segment users by behaviour, plan, or custom attributes.' },
-          { icon: 'clipboard', title: 'Automated reports',    description: 'Schedule PDF or Slack reports on any cadence.' },
-        ],
+        title: 'Trackers',
+        text: 'for habits, mood, symptoms, savings, debt payoff and reading',
       },
       {
-        label: 'Collaboration',
-        icon: 'users',
-        summary: 'Built for teams — roles, permissions, and real-time editing out of the box.',
-        cta: { label: 'Explore Collaboration', href: '#features' },
-        features: [
-          { icon: 'users',        title: 'Team workspaces',  description: 'Separate spaces for each team with shared resources.' },
-          { icon: 'lock',         title: 'Granular roles',   description: 'Admin, Editor, Viewer — and custom roles for Enterprise.' },
-          { icon: 'send',         title: 'In-app comments',  description: 'Leave feedback directly on any element.' },
-          { icon: 'check-circle', title: 'Activity log',     description: 'Full audit trail of every change and who made it.' },
-        ],
-      },
-      {
-        label: 'Automation',
-        icon: 'puzzle',
-        summary: 'Automate repetitive tasks and connect to any tool in your stack.',
-        cta: { label: 'Explore Automation', href: '#features' },
-        features: [
-          { icon: 'puzzle',   title: 'Visual workflow builder', description: 'Drag-and-drop automation without a single line of code.' },
-          { icon: 'code-clipboard', title: 'Webhooks & API',          description: 'Trigger actions in external apps instantly.' },
-          { icon: 'calendar', title: 'Scheduled jobs',          description: 'Run tasks on a cron schedule with full logging.' },
-          { icon: 'headset',  title: 'Event-driven alerts',     description: 'Notify the right person when something needs attention.' },
-        ],
+        icon: 'check-clipboard',
+        title: 'Checklists',
+        text: 'for cleaning, packing, moving house and weddings',
       },
     ],
+    text: 'Choose A4, A5, US Letter or the screen size of a popular tablet or phone. Then say how the planner will be used: printed, written on with a stylus, or filled in by typing. The prompt changes to suit.',
   },
 
-  /** ---- Roadmap Section ---- */
-  roadmap: {
-    badge: 'Roadmap',
-    title: "What's coming next",
-    description: "We ship every two weeks. Here's what we've built and what's ahead.",
+  features: {
+    title: 'Everything you need to describe a planner well',
     items: [
       {
-        period: 'Q1 2024',
-        title: 'Core platform launch',
-        description: 'Authentication, billing, analytics foundations, and the core API — all live.',
-        status: 'done',
-        tags: ['Auth', 'Billing', 'API'],
+        title: 'Suggestions that fit your buyer',
+        description:
+          'Choose from 31 planner types and 10 trackers and checklists. The app suggests sections and pages for the type and audience, from a project list for freelancers to a shift schedule for nurses. Untick, reorder or add your own.',
+        image: '/images/page-picker.webp',
+        alt: 'The page picker: a list of planner pages with tick boxes, page counts and arrows to reorder them',
       },
       {
-        period: 'Q2 2024',
-        title: 'Team collaboration',
-        description: 'Workspaces, roles & permissions, and real-time commenting shipped.',
-        status: 'done',
-        tags: ['Workspaces', 'Roles'],
+        title: '17 ready-made ideas',
+        description:
+          'Open an idea such as a Night-Shift Nurse Planner, a Homeschool Week Planner or a Single-Parent Budget Planner. The form is filled in for you, and you can change every choice.',
+        image: '/images/ready-made-ideas.webp',
+        alt: 'The New Planner page with cards for ready-made planner ideas, grouped by topic',
       },
       {
-        period: 'Q3 2024',
-        title: 'Automation engine',
-        description: 'Visual workflow builder and webhook triggers are rolling out to all plans now.',
-        status: 'in-progress',
-        tags: ['Workflows', 'Webhooks'],
+        title: 'A look of your own',
+        description:
+          'Combine 19 aesthetics with 11 colour palettes, or enter your own colours. Set the fonts, graphics, layout and writing space.',
+        image: '/images/palettes.webp',
+        alt: 'The same preview sketch in eight of the colour palettes',
+        imagePosition: 'center',
       },
       {
-        period: 'Q4 2024',
-        title: 'AI-powered insights',
-        description: 'Natural language querying, anomaly detection, and smart recommendations.',
-        status: 'planned',
-        tags: ['AI', 'ML'],
+        title: 'Prompts that suit the tool',
+        description:
+          'An AI assistant, Canva AI and an image generator each need different instructions. Pick your tool and the app writes for it.',
+        image: '/images/ai-tool.webp',
+        alt: 'The Target AI Tool field set to Canva AI, above the other planner format fields',
       },
       {
-        period: 'Q1 2025',
-        title: 'Mobile apps',
-        description: 'Native iOS and Android apps for on-the-go access to your dashboard.',
-        status: 'planned',
-        tags: ['iOS', 'Android'],
+        title: 'Variations of planners you like',
+        description:
+          'Turn one planner into another for a new audience, topic or colour palette. The original stays as it is.',
+        image: '/images/variation.webp',
+        alt: 'The variation form, with fields for a new audience, topic and colour palette',
+      },
+      {
+        title: 'All your planners in one place',
+        description:
+          'Save up to 200 planners in your browser. Reopen, rename or duplicate them, and download a backup file.',
+        image: '/images/my-planners.webp',
+        alt: 'The My Planners page, with buttons to open, rename, duplicate or vary each saved planner',
       },
     ],
   },
 
-  /** ---- Blog Preview Section ---- */
-  blog: {
-    badge: 'Blog',
-    title: 'From the team',
-    description: 'Tips, tutorials, and stories from the people building Astrolify.',
-    posts: [
+  listing: {
+    title: 'Selling it? The listing prompts are ready too',
+    intro: 'With each planner prompt you also get:',
+    items: [
       {
-        title: 'How we scaled to 10K users without breaking the bank',
-        excerpt: 'A behind-the-scenes look at the architecture decisions and trade-offs that let us grow fast without burning cash.',
-        category: 'Engineering',
-        icon: 'rocket',
-        date: 'Dec 12, 2024',
-        readTime: '8 min read',
-        href: '#',
-        author: { name: 'Mia Chen', avatar: 'https://i.pravatar.cc/150?img=5' },
+        title: 'A shop listing prompt',
+        text: 'that asks for three title options, 13 tags, a description and an AI disclosure, written for Etsy',
       },
       {
-        title: 'The anatomy of a great SaaS landing page',
-        excerpt: 'What every high-converting SaaS page gets right — and the mistakes most founders make.',
-        category: 'Growth',
-        icon: 'chart',
-        date: 'Nov 28, 2024',
-        readTime: '5 min read',
-        href: '#',
-        author: { name: 'Sam Patel', avatar: 'https://i.pravatar.cc/150?img=8' },
-      },
-      {
-        title: 'Designing for dark mode: lessons learned',
-        excerpt: 'Dark mode is no longer optional. Here is how we built a system that works beautifully in both themes.',
-        category: 'Design',
-        icon: 'eye-off',
-        date: 'Nov 10, 2024',
-        readTime: '6 min read',
-        href: '#',
-        author: { name: 'Jordan Lee', avatar: 'https://i.pravatar.cc/150?img=15' },
+        title: 'Four listing image prompts',
+        text: "for a cover, what's inside, the size and the features",
       },
     ],
-    cta: { label: 'Read all articles', href: '#' },
+    text: 'The image prompts use pictures of your own finished pages, so buyers see what they will really get. The listing prompt tells the AI not to invent features, reviews or sales numbers.',
+    image: {
+      src: '/images/prompts.webp',
+      alt: 'Three tabs above a generated prompt: Planner Prompt, Shop Listing Prompt and Listing Images Prompts',
+    },
   },
 
-  /** ---- Newsletter / CTA Section ---- */
-  newsletter: {
-    title: 'Ready to get started?',
-    description:
-      'Join 10,000+ companies already growing with our platform. Start your free trial today.',
-    placeholder: 'Enter your email',
-    cta: { label: 'Start Free Trial', href: '#' },
+  /**
+   * Choices and extracts are copied from the app. The pictures are its preview sketches.
+   * When you have finished planners to show, swap the pictures, name the AI tool and
+   * change the title to "See the choices, the prompt and the planner".
+   */
+  examples: {
+    title: 'See the choices and the prompt',
+    imageNote: 'Preview sketch from the app, not the finished planner',
+    items: [
+      {
+        name: 'ADHD College Planner',
+        image: '/images/sketch-adhd.webp',
+        choices: ['Multi-page, full year', 'Stylus', 'College students', 'Clean Minimal', 'Blue Tones'],
+        extract:
+          'Low battery day, 1 page: a very short page for hard days: one task, a two-minute version, basic care, what can wait.',
+      },
+      {
+        name: 'Postpartum Daily Page',
+        image: '/images/sketch-postpartum.webp',
+        choices: ['Single page', 'Print', 'New parents', 'Soft Feminine', 'Pink Tones'],
+        extract:
+          'Fit everything on one page. Keep every approved section. If space runs out, use fewer writing rows in the less important sections.',
+      },
+      {
+        name: 'Family Packing Checklist',
+        image: '/images/sketch-packing.webp',
+        choices: ['One page', 'Print', 'Families', 'Coastal', 'Blue Tones'],
+        extract:
+          'Write 5 to 8 short, useful items in each list, each with its own tick box, and add two blank lines with tick boxes.',
+      },
+    ],
   },
 
-  /** ---- Footer ---- */
+  fit: {
+    title: 'Is it right for you?',
+    good: {
+      title: 'A good fit if you',
+      items: [
+        'sell planners, or want to start, and need more than one idea',
+        'like deciding what goes into a product and leaving the prompt writing to a tool',
+        'already use ChatGPT, Claude, Gemini or Canva, or are happy to try',
+      ],
+    },
+    bad: {
+      title: 'Not a good fit if you',
+      items: [
+        'want a finished PDF at the press of a button',
+        'need calendar dates printed on the pages, because the multi-page planners are undated',
+        'do not want to check and correct what an AI tool makes',
+      ],
+    },
+  },
+
+  pricing: {
+    title: 'One price, no subscription',
+    features: [
+      'The complete builder, with unlimited prompts',
+      '31 planner types, 10 trackers and checklists, 17 ready-made ideas',
+      'Prompts for ChatGPT, Claude, Gemini, Canva AI and image generators',
+      'Shop listing and listing image prompts',
+      'A built-in guide',
+      'Fixes and updates to this version',
+      'The right to sell the planners you make',
+    ],
+    note: `One-time payment. 14-day refund: if it is not for you, ${supportEmail ? `email ${supportEmail}` : 'contact us'}. Your AI tool is not included.`,
+  },
+
+  faq: {
+    title: 'Questions before you buy',
+    items: [
+      {
+        question: 'Does the app make the planner?',
+        answer: 'No. It writes the instructions, and your AI tool makes the planner from them.',
+      },
+      {
+        question: 'Which AI tool should I choose?',
+        answer:
+          'Choose ChatGPT or Claude for a planner with typing fields. Canva AI suits you if you want to edit the design in Canva. ChatGPT Images and Gemini Images make flat pictures without links or typing fields. Other AI assistants can use the general prompt.',
+      },
+      {
+        question: 'Do I need a paid AI plan?',
+        answer:
+          'The app does not require one, but each AI tool sets its own limits. Long planners use much more of your allowance than single pages, so try a single page or a template set first.',
+      },
+      {
+        question: 'Will the result be perfect?',
+        answer:
+          'Not always. AI tools can misspell words, cut off text or miss a link. The prompt asks the tool to check its work, but look at every page yourself before you use or sell it.',
+      },
+      {
+        question: 'Can I sell the planners I make?',
+        answer:
+          'Yes, our licence lets you sell them as often as you like. You may not resell or share the app itself. Also check the terms of your AI tool and the rules of your shop.',
+      },
+      {
+        question: 'Does Etsy allow planners made with AI?',
+        answer:
+          'Etsy has rules on AI, including telling buyers when AI was used, and it changes them from time to time. Read its current rules before you list a planner. We cannot promise that a shop will accept a product.',
+      },
+      {
+        question: 'What do I receive, and what does it run on?',
+        answer:
+          'A file that opens in a current web browser. There is nothing to install and no account to create.',
+      },
+      {
+        question: 'Where are my planners saved?',
+        answer:
+          'In your browser, on your device. We do not receive them. Clearing your browser data deletes them, so download a backup now and then. The backup file also moves your planners to another computer.',
+      },
+      {
+        question: 'Can I make dated planners?',
+        answer:
+          'Not at the moment. Multi-page planners are undated, so your buyers can start at any time of year.',
+      },
+      {
+        question: 'Can I get a refund?',
+        answer: `Yes, within 14 days of buying. ${supportEmail ? `Email ${supportEmail}.` : 'Contact us.'}`,
+      },
+    ],
+  },
+
+  closing: {
+    title: 'Your next planner starts with a good brief',
+    description: 'Pick an idea, make it yours and copy the prompt.',
+    note: 'One-time payment. 14-day refund.',
+  },
+
   footer: {
-    description: 'Build, launch, and scale your SaaS with confidence.',
-    columns: [
-      {
-        title: 'Product',
-        links: [
-          { label: 'Features', href: '#features' },
-          { label: 'Pricing', href: '#pricing' },
-          { label: 'Changelog', href: '#' },
-          { label: 'Docs', href: '#' },
-        ],
-      },
-      {
-        title: 'Company',
-        links: [
-          { label: 'About', href: '#' },
-          { label: 'Blog', href: '#' },
-          { label: 'Careers', href: '#' },
-          { label: 'Contact', href: '#' },
-        ],
-      },
-      {
-        title: 'Legal',
-        links: [
-          { label: 'Privacy', href: '/privacy' },
-          { label: 'Terms', href: '#' },
-          { label: 'License', href: '#' },
-        ],
-      },
+    links: [
+      ...(supportEmail ? [{ label: 'Contact', href: `mailto:${supportEmail}` }] : []),
+      { label: 'Licence', href: '/licence' },
+      { label: 'Privacy', href: '/privacy' },
+      { label: 'Refunds', href: '/refunds' },
     ],
-    socials: [
-      { icon: 'twitter', href: '#' },
-      { icon: 'github', href: '#' },
-      { icon: 'linkedin', href: '#' },
-    ],
+    disclaimer:
+      'Planner Brief Studio is an independent product. It is not connected with or endorsed by OpenAI, Anthropic, Google, Canva or Etsy. Their names belong to their owners.',
   },
 }
 

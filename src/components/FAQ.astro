@@ -9,8 +9,8 @@ import AccordionItem from './AccordionItem.astro'
 const { faq } = siteConfig
 ---
 
-<LandingSection id="faq" class="section">
-  <SectionHeader badge={faq.badge} title={faq.title} description={faq.description} />
+<LandingSection id="questions" class="section">
+  <SectionHeader title={faq.title} />
 
   <Accordion class="animate-fade-in-up">
     {

@@ -13,8 +13,8 @@ interface Props {
 }
 
 const {
-  title = `${siteConfig.brand.name} — ${siteConfig.brand.tagline}`,
-  description = siteConfig.hero.description,
+  title = `${siteConfig.brand.name}: ${siteConfig.brand.tagline}`,
+  description = siteConfig.seo.description,
   ogImage: ogImageProp,
 } = Astro.props
 
@@ -32,7 +32,10 @@ const jsonLd = {
   name: brand.name,
   description,
   url: seo.siteUrl,
-  applicationCategory: 'BusinessApplication',
+  applicationCategory: 'DesignApplication',
+  operatingSystem: 'Web browser',
+  image: absoluteUrl(defaultImagePath),
+  offers: { '@type': 'Offer', price: siteConfig.purchase.price.replace('$', ''), priceCurrency: 'USD' },
 }
 ---
 
@@ -100,7 +103,7 @@ const jsonLd = {
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700&display=swap"
       rel="stylesheet"
     />
   </head>
